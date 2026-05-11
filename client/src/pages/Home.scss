@@ -1,0 +1,86 @@
+@use '../styles/abstracts/variables' as *;
+@use '../styles/abstracts/mixins' as *;
+
+.hero {
+  height: 500px;
+  background-color: $color-blue-bg;
+  background-image: linear-gradient(135deg, $color-blue-bg 0%, $color-blue-light 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: $color-white;
+  padding: 0 $space-xl;
+  margin-bottom: $space-3xl;
+  position: relative;
+  overflow: hidden;
+
+  h1 {
+    font-size: 80px;
+    margin-bottom: $space-md;
+    color: $color-white;
+    animation: fadeUp 1s ease;
+  }
+
+  p {
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 24px;
+    max-width: 600px;
+    margin-bottom: $space-xl;
+    opacity: 0.9;
+  }
+
+  .cta-button {
+    background-color: $color-gold;
+    color: $color-near-black;
+    padding: $space-md $space-2xl;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+    @include luxury-hover;
+  }
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: $space-2xl;
+  position: relative;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: $color-gold;
+    margin: $space-md auto 0;
+  }
+}
+
+.category-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $space-xl;
+  margin-bottom: $space-3xl;
+
+  .category-item {
+    background: $color-white;
+    padding: $space-xl;
+    text-align: center;
+    border: 1px solid $color-gray-light;
+    transition: box-shadow $transition-base;
+    cursor: pointer;
+
+    &:hover {
+      box-shadow: $shadow;
+      border-color: $color-gold;
+    }
+
+    h3 {
+      font-size: 20px;
+      color: $color-charcoal;
+    }
+  }
+}

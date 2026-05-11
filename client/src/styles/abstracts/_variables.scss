@@ -1,0 +1,51 @@
+// ============================================
+// ROL'S CODES — Brand Color Variables
+// ============================================
+
+$color-blue-bg:     #8DB5C4;   // main brand blue — backgrounds, hero, accents
+$color-blue-light:  #A8C8D4;   // light blue — text on dark, icon fills, tags
+$color-blue-pale:   #C4D9E2;   // very light blue — hover states, subtle fills
+$color-charcoal:    #5C5A58;   // main dark — navbar, footer, headings
+$color-charcoal-lt: #7A7875;   // lighter charcoal — body text, borders
+$color-cream:       #F4F1ED;   // page background (warm off-white)
+$color-white:       #FFFFFF;
+$color-near-black:  #2A2927;   // deepest dark for contrast
+$color-gold:        #C9A96E;   // luxury accent — CTA buttons, dividers, highlights
+
+// Semantic aliases
+$color-gray-mid:    #ABABAB;
+$color-gray-light:  #D8D8D8;
+
+// Typography
+$font-serif:        'Cormorant Garamond', Georgia, serif;
+$font-sans:         'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+// Spacing
+$space-xs:   4px;
+$space-sm:   8px;
+$space-md:   16px;
+$space-lg:   24px;
+$space-xl:   40px;
+$space-2xl:  64px;
+$space-3xl:  96px;
+
+// Layout
+$container-max:    1280px;
+$navbar-height:    80px;
+$navbar-mobile:    60px;
+$sidebar-width:    280px;
+$cart-drawer-width: 420px;
+
+// Shadows
+$shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+// Transitions
+$transition-fast:  150ms ease;
+$transition-base:  250ms ease;
+$transition-slow:  400ms ease;
+
+// Breakpoints
+$bp-mobile:  480px;
+$bp-tablet:  768px;
+$bp-laptop:  1024px;
+$bp-desktop: 1280px;

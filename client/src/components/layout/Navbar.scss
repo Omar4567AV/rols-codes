@@ -1,0 +1,59 @@
+@use '../../styles/abstracts/variables' as *;
+@use '../../styles/abstracts/mixins' as *;
+
+.header {
+  height: $navbar-height;
+  background-color: $color-charcoal;
+  color: $color-white;
+  @include flex-between;
+  padding: 0 $space-xl;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: $shadow;
+
+  @include respond-to('mobile') {
+    height: $navbar-mobile;
+    padding: 0 $space-md;
+  }
+
+  .logo {
+    font-family: $font-serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: $color-gold;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: $space-lg;
+
+    @include respond-to('tablet-down') {
+      display: none; // Would normally implement a mobile menu
+    }
+  }
+
+  .nav-link {
+    @include label-style;
+    color: $color-blue-pale;
+    @include gold-underline;
+    cursor: pointer;
+  }
+
+  .auth-section {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+  }
+
+  .logout-btn {
+    @include label-style;
+    background-color: $color-gold;
+    color: $color-near-black;
+    padding: $space-xs $space-md;
+    border-radius: 2px;
+    @include luxury-hover;
+  }
+}

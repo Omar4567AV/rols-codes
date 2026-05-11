@@ -1,0 +1,140 @@
+@use 'variables' as *;
+
+// ============================================
+// Responsive Breakpoints
+// ============================================
+@mixin respond-to($bp) {
+  @if $bp == 'mobile' {
+    @media (max-width: #{$bp-mobile}) { @content; }
+  } @else if $bp == 'tablet-down' {
+    @media (max-width: #{$bp-tablet}) { @content; }
+  } @else if $bp == 'tablet' {
+    @media (min-width: #{$bp-mobile + 1}) and (max-width: #{$bp-tablet}) { @content; }
+  } @else if $bp == 'tablet-up' {
+    @media (min-width: #{$bp-tablet + 1}) { @content; }
+  } @else if $bp == 'laptop' {
+    @media (min-width: #{$bp-tablet + 1}) and (max-width: #{$bp-laptop}) { @content; }
+  } @else if $bp == 'laptop-up' {
+    @media (min-width: #{$bp-laptop + 1}) { @content; }
+  } @else if $bp == 'desktop' {
+    @media (min-width: #{$bp-desktop}) { @content; }
+  }
+}
+
+// ============================================
+// Layout Helpers
+// ============================================
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: 0 $space-xl;
+  @include respond-to('tablet-down') {
+    padding: 0 $space-lg;
+  }
+  @include respond-to('mobile') {
+    padding: 0 $space-md;
+  }
+}
+
+// ============================================
+// Gold Underline Animation
+// ============================================
+@mixin gold-underline {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: $color-gold;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform $transition-base;
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+// ============================================
+// Monogram Background
+// ============================================
+@mixin monogram-bg($opacity: 0.12) {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: $opacity;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cdefs%3E%3Cpattern id='mono' patternUnits='userSpaceOnUse' width='80' height='80' patternTransform='rotate(45)'%3E%3Crect width='80' height='80' fill='none'/%3E%3Ctext x='40' y='48' font-family='Cormorant Garamond,serif' font-size='22' font-style='italic' fill='%23A8C8D4' text-anchor='middle' dominant-baseline='middle'%3ERC%3C/text%3E%3C/pattern%3E%3Cpattern id='mono2' patternUnits='userSpaceOnUse' width='160' height='160' patternTransform='rotate(45)'%3E%3Crect width='160' height='160' fill='url(%23mono)'/%3E%3Csvg x='60' y='100' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M20,8 C20,3.6 16.4,0 12,0 C7.6,0 4,3.6 4,8 C4,11.2 5.8,14 8.4,15.4 C5,16.6 2,19.4 0,24 L24,24 C22,19.4 19,16.6 15.6,15.4 C18.2,14 20,11.2 20,8Z' fill='%23A8C8D4'/%3E%3C/svg%3E%3C/pattern%3E%3C/defs%3E%3Crect width='160' height='160' fill='url(%23mono2)'/%3E%3C/svg%3E");      
+    background-size: 160px 160px;
+  }
+}
+
+// ============================================
+// Luxury Hover Effect
+// ============================================
+@mixin luxury-hover {
+  transition: transform $transition-base, letter-spacing $transition-base;
+  &:hover {
+    transform: translateY(-3px);
+    letter-spacing: 0.02em;
+  }
+}
+
+// ============================================
+// Label Style
+// ============================================
+@mixin label-style {
+  font-family: $font-sans;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+// ============================================
+// Gold Divider
+// ============================================
+@mixin gold-divider($width: 80px) {
+  display: block;
+  width: $width;
+  height: 1px;
+  background: $color-gold;
+  border: none;
+}
+
+// ============================================
+// Page Entry Animation
+// ============================================
+@mixin page-enter {
+  animation: fadeUp 500ms ease forwards;
+}
+
+// ============================================
+// Reduced Motion
+// ============================================
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

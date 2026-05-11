@@ -1,0 +1,71 @@
+@use '../../styles/abstracts/variables' as *;
+@use '../../styles/abstracts/mixins' as *;
+
+.footer {
+  background-color: $color-charcoal;
+  color: $color-white;
+  padding: $space-3xl 0 $space-xl;
+  margin-top: $space-3xl;
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    @include respond-to('tablet-down') {
+      flex-direction: column;
+      gap: $space-2xl;
+      text-align: center;
+    }
+  }
+
+  .footer-brand {
+    h2 {
+      font-family: $font-serif;
+      color: $color-gold;
+      font-size: 28px;
+      margin-bottom: $space-sm;
+    }
+    p {
+      color: $color-blue-pale;
+      max-width: 300px;
+      @include respond-to('tablet-down') {
+        margin: 0 auto;
+      }
+    }
+  }
+
+  .footer-links {
+    display: flex;
+    gap: $space-3xl;
+    @include respond-to('tablet-down') {
+      justify-content: center;
+      gap: $space-xl;
+    }
+
+    h4 {
+      @include label-style;
+      color: $color-white;
+      margin-bottom: $space-lg;
+    }
+
+    ul li {
+      margin-bottom: $space-sm;
+      a {
+        color: $color-blue-pale;
+        font-size: 14px;
+        transition: color $transition-fast;
+        &:hover {
+          color: $color-gold;
+        }
+      }
+    }
+  }
+
+  .footer-bottom {
+    margin-top: $space-3xl;
+    padding-top: $space-xl;
+    border-top: 1px solid $color-charcoal-lt;
+    text-align: center;
+    color: $color-gray-mid;
+    font-size: 13px;
+  }
+}
