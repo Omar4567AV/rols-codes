@@ -1,0 +1,79 @@
+.wrapper { display: flex; flex-direction: column; gap: 10px; }
+
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gray-600);
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.thumb {
+  width: 90px;
+  aspect-ratio: 3/4;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-gray-200);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.uploading {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove {
+  position: absolute;
+  top: 4px; right: 4px;
+  background: rgba(10,10,10,0.7);
+  color: white;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.thumb:hover .remove { opacity: 1; }
+
+.dropzone {
+  width: 90px;
+  aspect-ratio: 3/4;
+  border: 1px dashed var(--color-gray-200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--color-gray-400);
+  font-size: 11px;
+  text-align: center;
+  transition: all var(--transition);
+}
+.dropzone:hover, .dropzone.dragging {
+  border-color: var(--color-black);
+  color: var(--color-black);
+  background: var(--color-off-white);
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

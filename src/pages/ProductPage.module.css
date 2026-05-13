@@ -1,0 +1,180 @@
+.main { padding-top: var(--nav-height); min-height: 100vh; }
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gray-400);
+  transition: color var(--transition);
+  padding: 32px 0 0;
+  margin-bottom: 32px;
+}
+.back:hover { color: var(--color-black); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 64px;
+  padding-bottom: 80px;
+}
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: 72px 1fr; gap: 12px; }
+
+.thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.thumb {
+  width: 72px;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: border-color var(--transition);
+  opacity: 0.6;
+  transition: all var(--transition);
+}
+.thumb:hover { opacity: 1; }
+.thumb.activeThumb {
+  border-color: var(--color-black);
+  opacity: 1;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.mainImage {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--color-cream);
+  position: relative;
+}
+.productImg {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.mainImage:hover .productImg { transform: scale(1.04); }
+
+.noImage {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  color: var(--color-gray-200);
+}
+
+/* Info */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 12px;
+}
+.category a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gray-400);
+  transition: color var(--transition);
+}
+.category a:hover { color: var(--color-black); }
+
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-gray-600);
+  font-size: 12px;
+}
+.starFilled { color: var(--color-accent); }
+.starEmpty { color: var(--color-gray-200); }
+
+.price {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-black);
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-gray-600);
+  padding-top: 4px;
+  border-top: 1px solid var(--color-gray-100);
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gray-600);
+  border: 1px solid var(--color-gray-200);
+  padding: 4px 10px;
+}
+
+.stock { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.inStock { color: var(--color-success); }
+.outOfStock { color: var(--color-error); }
+
+.qtyRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid var(--color-gray-200);
+  width: fit-content;
+  padding: 8px 16px;
+}
+.qtyRow button { color: var(--color-gray-600); padding: 4px; transition: color var(--transition); }
+.qtyRow button:hover { color: var(--color-black); }
+.qtyRow span { font-size: 14px; min-width: 24px; text-align: center; }
+
+.sku {
+  font-size: 11px;
+  color: var(--color-gray-400);
+  letter-spacing: 0.06em;
+}
+
+/* Error / Skeleton */
+.error {
+  padding: 120px 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.skeleton { padding: 60px 0; display: grid; grid-template-columns: 1fr 480px; gap: 64px; }
+.skeletonGallery { aspect-ratio: 3/4; background: var(--color-gray-100); animation: pulse 1.5s infinite; }
+.skeletonInfo {
+  display: flex; flex-direction: column; gap: 20px;
+  padding-top: 40px;
+  background: transparent;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 60px 1fr; }
+  .reviewGrid { grid-template-columns: 1fr; }
+}
